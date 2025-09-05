@@ -1,0 +1,99 @@
+
+{
+    "openapi": "3.0.0",
+    "info": {
+      "title": "Movie Recommendation API",
+      "version": "1.0.0",
+      "description": "Documentation for the Movie Recommendation App backend API"
+    },
+    "servers": [
+      {
+        "url": "http://localhost:3000",
+        "description": "Development server"
+      },
+      {
+        "url": "https://api.yourdomain.com",
+        "description": "Production server"
+      }
+    ],
+    "tags": [
+      {
+        "name": "Authentication",
+        "description": "User authentication endpoints"
+      },
+      {
+        "name": "Users",
+        "description": "User management endpoints"
+      },
+      {
+        "name": "Movies",
+        "description": "Movie-related endpoints"
+      }
+    ],
+    "paths": {
+      "/api/auth/login": {
+        "post": {
+          "tags": ["Authentication"],
+          "summary": "User login",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful login",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AuthResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "LoginRequest": {
+          "type": "object",
+          "properties": {
+            "email": {
+              "type": "string",
+              "format": "email"
+            },
+            "password": {
+              "type": "string",
+              "format": "password"
+            }
+          }
+        },
+        "AuthResponse": {
+          "type": "object",
+          "properties": {
+            "accessToken": {
+              "type": "string"
+            },
+            "refreshToken": {
+              "type": "string"
+            }
+          }
+        }
+        
+      },
+      "securitySchemes": {
+        "bearerAuth": {
+          "type": "http",
+          "scheme": "bearer",
+          "bearerFormat": "JWT"
+        }
+      }
+    }
+  }

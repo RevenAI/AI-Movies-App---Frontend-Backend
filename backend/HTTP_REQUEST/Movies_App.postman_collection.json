@@ -1,0 +1,845 @@
+{
+	"info": {
+		"_postman_id": "13062fdd-5b0d-439b-9774-c13df7920c87",
+		"name": "Movies_App",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "37659831"
+	},
+	"item": [
+		{
+			"name": "user",
+			"item": [
+				{
+					"name": "register user",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/users/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "user login",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/auth/login",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "user logout",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/auth/logout",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"auth",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get user profile",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/users/me",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"users",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update user profile",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/users/me",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"users",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "change password",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"currentPassword\": \"\", \r\n    \"newPassword\": \"\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}api/users/me/password",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"users",
+								"me",
+								"password"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "movies",
+			"item": [
+				{
+					"name": "discover movies by filter",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/movies",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"movies"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "search movies",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/movies/search?query=the 100&page=1",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"movies",
+								"search"
+							],
+							"query": [
+								{
+									"key": "query",
+									"value": "the 100"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get single movie details",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/movies/1193033",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"movies",
+								"1193033"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get similar movies",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/movies/1193033/similar",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"movies",
+								"1193033",
+								"similar"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get recommendations for movies",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/movies/1193033/recommendations",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"movies",
+								"1193033",
+								"recommendations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get trending movies",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/movies/trending",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"movies",
+								"trending"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get popular movies",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/movies/popular",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"movies",
+								"popular"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get top-rated movies",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/movies/top-rated",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"movies",
+								"top-rated"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get upcoming movies",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/movies/upcoming",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"movies",
+								"upcoming"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "watchlists",
+			"item": [
+				{
+					"name": "get user watchlists",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/users/me/watchlists",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"users",
+								"me",
+								"watchlists"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create watchlists",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/users/me/watchlists",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"users",
+								"me",
+								"watchlists"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get single watchlist details",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/users/me/watchlists",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"users",
+								"me",
+								"watchlists"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update single watchlist details",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/users/me/watchlists/68530c59a2951763d36dc357",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"users",
+								"me",
+								"watchlists",
+								"68530c59a2951763d36dc357"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete watchlist",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/users/me/watchlists/68530c59a2951763d36dc357",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"users",
+								"me",
+								"watchlists",
+								"68530c59a2951763d36dc357"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": " add movie to watchlist",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/users/me/watchlists/68530e15a2951763d36dc374/movies",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"users",
+								"me",
+								"watchlists",
+								"68530e15a2951763d36dc374",
+								"movies"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "remove movie from watchlist",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/users/me/watchlists/68530e15a2951763d36dc374/movies/912649",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"users",
+								"me",
+								"watchlists",
+								"68530e15a2951763d36dc374",
+								"movies",
+								"912649"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "ratings",
+			"item": [
+				{
+					"name": "get movie rates",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/users/me/ratings",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"users",
+								"me",
+								"ratings"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "rate a movie",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"movieId\": 302946,\r\n  \"rating\": 9,\r\n  \"review\": \"Amazing cinematography and acting!\",\r\n  \"containsSpoilers\": true\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}api/users/me/ratings",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"users",
+								"me",
+								"ratings"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update movie rating",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/users/ratings/912649",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"ratings",
+								"912649"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete rating",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/users/me/ratings/302946",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"users",
+								"me",
+								"ratings",
+								"302946"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "admin",
+			"item": [
+				{
+					"name": "admin get all users",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/admins/users",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"admins",
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "admin get single user",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/admins/users/",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"admins",
+								"users",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "admin update user",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/admins/users/68516a8359ca29f1fc1a3fa3",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"admins",
+								"users",
+								"68516a8359ca29f1fc1a3fa3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "admin delete user",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/admins/users/68516a8359ca29f1fc1a3fa3",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"admins",
+								"users",
+								"68516a8359ca29f1fc1a3fa3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "cache popular movies",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/admins/movies/cache",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"admins",
+								"movies",
+								"cache"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "refresh movie data from TMDB",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/admins/movies/referesh/",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"admins",
+								"movies",
+								"referesh",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get application statistics",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}api/admins/stats",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"admins",
+								"stats"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

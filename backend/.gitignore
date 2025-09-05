@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.pnpm-store/ # If using pnpm, sometimes this local store can be created
+
+# Build artifacts
+dist/
+build/
+*.tsbuildinfo # TypeScript build info file
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Runtime data
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.log
+
+# Editor/OS specific files
+.vscode/ # VS Code settings, if you don't want them versioned
+.idea/ # IntelliJ/WebStorm specific files
+.DS_Store # macOS specific
+Thumbs.db # Windows specific
+
+# Test coverage
+coverage/
+.nyc_output/
